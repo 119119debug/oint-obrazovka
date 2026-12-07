@@ -1,0 +1,318 @@
+/* Informační obrazovka OINT
+   1rem = 1 % výšky obrazovky (při 16:9), takže se vše škáluje s oknem. */
+
+:root {
+  --red: #E4002B;
+  --white: #FFFFFF;
+  --dim: rgba(255, 255, 255, 0.62);
+  --faint: rgba(255, 255, 255, 0.16);
+  --bg: #000000;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 1vh;
+  font-size: min(1vh, 0.5625vw);
+  background: var(--bg);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--white);
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: none;
+  user-select: none;
+}
+
+ol { list-style: none; }
+
+/* ---------- Plocha ---------- */
+#stage {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  padding: 4.5rem 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 2s ease;
+}
+
+/* ---------- Záhlaví ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  padding-bottom: 3rem;
+  border-bottom: 0.3rem solid var(--red);
+  flex: none;
+}
+.clock {
+  font-size: 15rem;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.today { margin-left: 5.5rem; min-width: 0; }
+.date {
+  font-size: 5.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.nameday {
+  font-size: 3.3rem;
+  color: var(--dim);
+  margin-top: 1.2rem;
+  white-space: nowrap;
+}
+.nameday b { color: var(--white); font-weight: 600; }
+.brand {
+  margin-left: auto;
+  text-align: right;
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  line-height: 1;
+  flex: none;
+}
+.brand span {
+  display: block;
+  margin-top: 1rem;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--dim);
+}
+
+/* ---------- Mřížka ---------- */
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-column-gap: 7rem;
+  padding-top: 3rem;
+}
+.col {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.panel {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.panel h2 {
+  flex: none;
+  font-size: 2.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--red);
+  margin-bottom: 1.6rem;
+}
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.empty {
+  font-size: 2.8rem;
+  color: var(--dim);
+  padding-top: 1.2rem;
+}
+
+/* ---------- Narozeninový banner ---------- */
+.banner {
+  display: none;
+  flex: none;
+  align-items: center;
+  background: rgba(228, 0, 43, 0.16);
+  border-left: 0.9rem solid var(--red);
+  padding: 2.2rem 3rem;
+  margin-bottom: 3rem;
+}
+.banner.show { display: flex; }
+.banner svg { width: 8rem; height: 8rem; flex: none; margin-right: 3rem; }
+.banner .bt {
+  font-size: 4.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.banner .bs {
+  font-size: 2.4rem;
+  color: var(--dim);
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Akce ---------- */
+.events { flex: 1; }
+.ev {
+  display: flex;
+  align-items: center;
+  padding: 1.8rem 0;
+  border-top: 0.15rem solid var(--faint);
+}
+.ev:first-child { border-top: 0; }
+.ev .when { flex: none; width: 15rem; margin-right: 2rem; }
+.ev .d {
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ev .wd {
+  font-size: 2.2rem;
+  color: var(--dim);
+  margin-top: 0.7rem;
+}
+.ev .body { flex: 1; min-width: 0; }
+.ev .title {
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ev .meta {
+  font-size: 2.5rem;
+  color: var(--dim);
+  margin-top: 0.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ev .meta b { color: var(--white); font-weight: 600; }
+.cd {
+  flex: none;
+  color: var(--red);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ev .cd { font-size: 2.8rem; margin-left: 2.5rem; }
+.ev.is-today {
+  box-shadow: inset 0.7rem 0 0 var(--red);
+  padding-left: 2.4rem;
+  padding-right: 2rem;
+  background: rgba(228, 0, 43, 0.10);
+}
+.ev.is-today .d { color: var(--red); }
+
+/* ---------- Počasí ---------- */
+.weather { flex: none; }
+.wnow { display: flex; align-items: center; }
+.wnow svg { width: 11rem; height: 11rem; flex: none; }
+.wtemp {
+  font-size: 10.5rem;
+  font-weight: 300;
+  line-height: 1;
+  margin: 0 3.5rem 0 2.5rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wdesc { min-width: 0; }
+.wdesc .t { font-size: 3.6rem; font-weight: 600; line-height: 1.15; }
+.wdesc .mm { font-size: 2.7rem; color: var(--dim); margin-top: 1rem; white-space: nowrap; }
+.wdesc .mm b { color: var(--white); font-weight: 600; }
+.wfc {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-column-gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 1.8rem;
+  border-top: 0.15rem solid var(--faint);
+}
+.wfd { display: flex; align-items: center; min-width: 0; }
+.wfd svg { width: 6.4rem; height: 6.4rem; flex: none; margin-right: 1.4rem; }
+.wfd .n { font-size: 2.4rem; color: var(--dim); white-space: nowrap; }
+.wfd .t { font-size: 3.1rem; font-weight: 600; margin-top: 0.4rem; white-space: nowrap; }
+.wfd .t span { color: var(--dim); font-weight: 400; }
+.wload { font-size: 2.8rem; color: var(--dim); }
+
+/* ---------- Narozeniny a svátky ---------- */
+.duo {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-column-gap: 5rem;
+  margin-top: 2.6rem;
+  padding-top: 2.6rem;
+  border-top: 0.15rem solid var(--faint);
+}
+.it {
+  padding: 1.2rem 0;
+  border-top: 0.15rem solid var(--faint);
+}
+.it:first-child { border-top: 0; padding-top: 0.4rem; }
+.it .nm {
+  font-size: 3.1rem;
+  font-weight: 600;
+  line-height: 1.18;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.it.long .nm { font-size: 2.6rem; }
+.it .sub {
+  display: flex;
+  align-items: baseline;
+  margin-top: 0.6rem;
+  font-size: 2.5rem;
+}
+.it .dt { color: var(--dim); white-space: nowrap; }
+.it .cd { margin-left: auto; padding-left: 1.5rem; }
+.it.is-today .nm { color: var(--red); }
+
+/* ---------- Noční režim ---------- */
+#night {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+}
+#nightClock {
+  position: absolute;
+  left: 45%;
+  top: 45%;
+  font-size: 6rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.26);
+  font-variant-numeric: tabular-nums;
+  transition: left 55s linear, top 55s linear;
+  white-space: nowrap;
+}
+body.night #night { display: block; }
+body.night #stage, body.night #status { display: none; }
+
+/* ---------- Nenápadná ikonka chyby ---------- */
+#status {
+  display: none;
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.2rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  opacity: 0.55;
+}
+#status.show { display: block; }
+#status svg { width: 100%; height: 100%; display: block; }

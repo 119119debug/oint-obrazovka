@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OINT – informační obrazovka</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <header class="top">
+      <div class="clock" id="clock">--:--</div>
+      <div class="today">
+        <div class="date" id="date"></div>
+        <div class="nameday" id="nameday"></div>
+      </div>
+      <div class="brand">OINT<span>VUT v Brně</span></div>
+    </header>
+
+    <main class="grid">
+      <div class="col left">
+        <section class="banner" id="banner"></section>
+        <section class="panel events">
+          <h2>Nejbližší akce</h2>
+          <ol class="list" id="events"></ol>
+        </section>
+      </div>
+
+      <div class="col right">
+        <section class="panel weather" id="weather"></section>
+        <div class="duo">
+          <section class="panel">
+            <h2>Narozeniny</h2>
+            <ol class="list" id="birthdays"></ol>
+          </section>
+          <section class="panel">
+            <h2>Svátky</h2>
+            <ol class="list" id="holidays"></ol>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="night"><div id="nightClock">--:--</div></div>
+  <div id="status"></div>
+
+  <script src="config.js"></script>
+  <script src="sample-data.js"></script>
+  <script src="jmeniny.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
