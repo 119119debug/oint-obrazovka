@@ -88,6 +88,8 @@ Dokud jsou adresy v `config.js` prázdné, obrazovka ukazuje smyšlená ukázkov
 
 ## 3. Nahrání stránky na GitHub Pages (zdarma)
 
+> **Už je hotovo (7. 12. 2026):** stránka běží na **https://119119debug.github.io/oint-obrazovka/** (repozitář [119119debug/oint-obrazovka](https://github.com/119119debug/oint-obrazovka)). Postup níže je jen pro případ, že by se zakládala znovu.
+
 Stránka pak bude mít adresu typu `https://VASE-JMENO.github.io/oint-obrazovka/`.
 
 ### 3.1 Účet
@@ -139,7 +141,7 @@ Televize Thomson běží na Android TV / Google TV. Stránka se v ní otevře v 
 
 ### 4.2 Úvodní adresa
 
-1. Při prvním spuštění se Fully zeptá na **Start URL**. Zadejte adresu z kroku 3.4, například `https://oint-vut.github.io/oint-obrazovka/`.
+1. Při prvním spuštění se Fully zeptá na **Start URL**. Zadejte adresu stránky: `https://119119debug.github.io/oint-obrazovka/`
 2. Později se dá změnit: otevřete menu Fully (na ovladači dlouze podržte **Zpět**, nebo šipka doleva a OK) → **Settings** → **Web Content Settings** → **Start URL**.
 
 ### 4.3 Obrazovka stále zapnutá
@@ -196,7 +198,7 @@ Za adresu stránky se dá přidat:
 | `?night=1` | Vynutí noční režim |
 | `?night=0` | Vypne noční režim (aby šla obrazovka zkontrolovat i večer) |
 
-Příklad: `https://oint-vut.github.io/oint-obrazovka/?date=2026-12-28&time=10:00` ukáže den, kdy má narozeniny Ivana Dubcová.
+Příklad: `https://119119debug.github.io/oint-obrazovka/?date=2026-12-28&time=10:00` ukáže den, kdy má narozeniny Ivana Dubcová.
 
 Počasí je vždy skutečné (aktuální), simulované datum ho nemění.
 
